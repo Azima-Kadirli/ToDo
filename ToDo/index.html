@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="inputArea">
+            <input type="text" id="input-task" placeholder="Write your task">
+            <button class="btn" id="input-button">Add</button>
+        </div>
+
+        <ul id="list-task">
+
+        </ul>
+    </div>
+
+    <script>
+        const taskInput = document.getElementById('input-task');
+        const buttonInput = document.getElementById('input-button');
+        const taskList = document.getElementById('list-task');
+
+        buttonInput.addEventListener('click', function () {
+            const taskText = taskInput.value.trim();
+            if (taskText === "") return;
+
+            const li = document.createElement("span");
+            li.style.padding = "10px";
+            li.style.backgroundColor = "white";
+            li.style.borderRadius = "8px";
+            li.style.marginBottom = "10px";
+            li.style.display = "flex";
+            li.style.justifyContent = "space-between";
+            li.style.alignItems = "center";
+
+            const span = document.createElement("span");
+            span.textContent = taskText;
+            span.style.fontSize = "25px";
+            const deleteBtn = document.createElement("button");
+            deleteBtn.textContent = "🗑️";
+            deleteBtn.style.backgroundColor = "#4a59ff";
+            deleteBtn.style.color = "white";
+            deleteBtn.style.border = "none";
+            deleteBtn.style.padding = "8px";
+            deleteBtn.style.borderRadius = "6px";
+            deleteBtn.style.cursor = "pointer";
+
+            deleteBtn.addEventListener("click", function () {
+                li.remove();
+            });
+
+            li.appendChild(span);
+            li.appendChild(deleteBtn);
+            taskList.appendChild(li);
+
+            taskInput.value = "";
+        })
+    </script>
+</body>
+
+</html>
